@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Application Form</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:#d1d1d1;
+  font-family:"Segoe UI", Arial, sans-serif;
+  color:#111;
+}
+
+/* ===== LAYOUT ===== */
+.wrap{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 16px;
+}
+.card{
+  background:#fff;
+  border:1px solid #d0d7de;
+  border-radius:12px;
+  padding:24px;
+}
+
+/* ===== HEADINGS ===== */
+h1{
+  margin:0 0 6px;
+  font-size:22px;
+  font-weight:700;
+}
+h3{
+  margin:22px 0 12px;
+  font-size:16px;
+  font-weight:700;
+}
+p{
+  margin:0 0 18px;
+  color:#57606a;
+}
+
+/* ===== GRID ===== */
+.row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+.col-6{width:calc(50% - 8px)}
+.col-12{width:100%}
+
+@media(max-width:768px){
+  .col-6{width:100%}
+}
+
+/* ===== LABELS ===== */
+label{
+  display:block;
+  margin-bottom:6px;
+  font-size:14px;
+  font-weight:600;
+  color:#24292f;
+}
+
+/* ===== INPUTS ===== */
+input,
+select,
+textarea{
+  width:100%;
+  height:42px;
+  padding:10px 14px;
+  font-size:13px;
+  font-family:inherit;
+  color:#111;
+  background:#fff;
+  border:1px solid #d0d7de;
+  border-radius:8px;
+}
+
+textarea{
+  height:auto;
+  min-height:90px;
+  resize:vertical;
+}
+
+::placeholder{
+  color:#6e7781;
+  opacity:1;
+}
+
+/* ===== SELECT ARROW ===== */
+select{
+  appearance:none;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  padding-right:48px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2324292f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 18px center;
+  background-size:14px;
+}
+
+select option{
+  color:#111;
+}
+
+/* ===== FOCUS ===== */
+input:focus,
+select:focus,
+textarea:focus{
+  outline:none;
+  border-color:#0969da;
+  box-shadow:0 0 0 3px rgba(9,105,218,.15);
+}
+
+/* ===== SKILLS ===== */
+.skill{
+  margin-top:16px;
+  padding:16px;
+  border:1px solid #d0d7de;
+  border-radius:10px;
+  background:#f6f8fa;
+}
+.skill-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+.skill-title{
+  font-size:15px;
+  font-weight:700;
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+  padding:10px 16px;
+  font-size:14px;
+  font-weight:600;
+  border-radius:8px;
+  border:1px solid #d0d7de;
+  background:#fff;
+  cursor:pointer;
+}
+
+/* 🔵 SUBMIT BUTTON (FIXED) */
+.btn-primary{
+  background:#0969da;
+  color:#ffffff;
+  border-color:#0969da;
+  padding:12px 26px;
+  font-size:15px;
+  font-weight:700;
+}
+.btn-primary:hover{
+  background:#0758b8;
+  border-color:#0758b8;
+}
+
+.btn-danger{
+  color:#b42318;
+  border-color:#f0c2c2;
+}
+
+.divider{
+  height:1px;
+  background:#d0d7de;
+  margin:24px 0;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="card">
+
+<h1>Job Application Form</h1>
+<p>Please fill in all details carefully.</p>
+
+<form id="appForm">
+
+<h3>Candidate Details</h3>
+<div class="row">
+
+  <div class="col-6">
+    <label>Position Applied For *</label>
+    <input placeholder="e.g. UI/UX Designer" required>
+  </div>
+
+  <div class="col-6">
+    <label>Full Name *</label>
+    <input placeholder="Your full name" required>
+  </div>
+
+  <div class="col-6">
+    <label>Date of Birth *</label>
+    <input type="date" required>
+  </div>
+
+  <div class="col-6">
+    <label>Year of Graduation *</label>
+    <input placeholder="e.g. 2024" required>
+  </div>
+
+  <div class="col-6">
+    <label>Degree & Specialization *</label>
+    <input placeholder="e.g. B.Tech Computer Science" required>
+  </div>
+
+  <div class="col-6">
+    <label>Current City *</label>
+    <input placeholder="e.g. Pune" required>
+  </div>
+
+  <div class="col-6">
+    <label>Native City *</label>
+    <input placeholder="e.g. Jaipur" required>
+  </div>
+
+  <div class="col-6">
+    <label>Marital Status *</label>
+    <select required>
+      <option value="">Select</option>
+      <option>Single</option>
+      <option>Married</option>
+      <option>Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="col-6">
+    <label>Previous Package</label>
+    <input placeholder="e.g. 6.5 LPA">
+  </div>
+
+  <div class="col-6">
+    <label>Notice Period *</label>
+    <select required>
+      <option value="">Select</option>
+      <option>Immediate</option>
+      <option>7 days</option>
+      <option>15 days</option>
+      <option>30 days</option>
+      <option>45 days</option>
+      <option>60 days</option>
+      <option>90 days</option>
+    </select>
+  </div>
+
+</div>
+
+<div class="divider"></div>
+
+<h3>Skills</h3>
+<div id="skillsContainer"></div>
+
+<button type="button" class="btn" id="addSkillBtn">+ Add another skill</button>
+
+<div class="divider"></div>
+
+<label>Anything else you want to add?</label>
+<textarea placeholder="Optional notes..."></textarea>
+
+<div class="row" style="justify-content:flex-end;margin-top:18px">
+  <button type="submit" class="btn btn-primary">Submit</button>
+</div>
+
+</form>
+</div>
+</div>
+
+<template id="skillTemplate">
+<div class="skill">
+  <div class="skill-head">
+    <div class="skill-title">Skill</div>
+    <button type="button" class="btn btn-danger remove-skill">Remove</button>
+  </div>
+
+  <div class="row">
+    <div class="col-6">
+      <label>Skill Name *</label>
+      <select class="skill-name" required>
+        <option value="">Select</option>
+        <option>UI/UX</option>
+        <option>Frontend Development</option>
+        <option>Backend Development</option>
+        <option>Python</option>
+        <option>React</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="col-6 hidden other-skill">
+      <label>Other Skill *</label>
+      <input>
+    </div>
+
+    <div class="col-12">
+      <label>Where and how did you learn this skill? *</label>
+      <textarea required></textarea>
+    </div>
+  </div>
+</div>
+</template>
+
+<script>
+const skillsContainer=document.getElementById("skillsContainer");
+const addSkillBtn=document.getElementById("addSkillBtn");
+const tpl=document.getElementById("skillTemplate");
+
+function addSkill(){
+  const node=tpl.content.cloneNode(true);
+  const skill=node.querySelector(".skill");
+  const select=skill.querySelector(".skill-name");
+  const other=skill.querySelector(".other-skill");
+
+  select.addEventListener("change",()=>{
+    other.classList.toggle("hidden",select.value!=="Other");
+  });
+
+  skill.querySelector(".remove-skill").onclick=()=>skill.remove();
+  skillsContainer.appendChild(skill);
+}
+
+addSkill();
+addSkillBtn.onclick=addSkill;
+</script>
+
+</body>
+</html>

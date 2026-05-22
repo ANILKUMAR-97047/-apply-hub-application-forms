@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Application Form</title>
+
+<style>
+:root { --bd:#d0d7de; --txt:#111; --muted:#57606a; }
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 0;
+  background: #fff;
+  color: var(--txt);
+}
+
+.wrap { max-width: 980px; margin: 24px auto; padding: 16px; }
+.card { border: 1px solid var(--bd); border-radius: 12px; padding: 16px; }
+
+.header-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.meta-label { font-size: 12px; color: var(--muted); }
+.meta-value { font-weight: 700; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 12px;
+  row-gap: 18px;
+}
+
+.col-12 { grid-column: span 12; }
+.col-6 { grid-column: span 6; }
+
+label { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: block; }
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+}
+
+.hidden { display: none; }
+
+button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .col-6 { grid-column: span 12; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="card">
+
+<!-- Header -->
+<div class="header-line">
+  <div>
+    <span class="meta-label">Position Applied For:</span>
+    <span class="meta-value" id="positionText">Not specified</span>
+  </div>
+  <div>
+    <span class="meta-label">Job Location:</span>
+    <span class="meta-value">Hyderabad - India</span>
+  </div>
+</div>
+
+<form id="form">
+
+<div class="grid">
+
+<!-- Name -->
+<div class="col-6">
+  <label>First Name *</label>
+  <input required>
+</div>
+
+<div class="col-6">
+  <label>Last Name *</label>
+  <input required>
+</div>
+
+<!-- Fresher / Exp -->
+<div class="col-6">
+  <label>Candidate Type *</label>
+  <select id="type" required>
+    <option value="" disabled selected>Select</option>
+    <option value="fresher">Fresher</option>
+    <option value="exp">Experienced</option>
+  </select>
+</div>
+
+<div class="col-6 hidden" id="expWrap">
+  <label>Total Experience (Years) *</label>
+  <select>
+    <option>0–1</option><option>1–2</option><option>2–3</option>
+    <option>3–5</option><option>5+</option>
+  </select>
+</div>
+
+<!-- Graduation -->
+<div class="col-6">
+  <label>Year of Graduation *</label>
+  <select required>
+    <option disabled selected>Select</option>
+    <script>
+      const y=new Date().getFullYear();
+      for(let i=y;i>=y-40;i--)document.write(`<option>${i}</option>`);
+    </script>
+  </select>
+</div>
+
+<!-- Degree -->
+<div class="col-6">
+  <label>Degree *</label>
+  <select id="degree" required>
+    <option disabled selected>Select</option>
+    <option>B.Tech</option><option>B.Sc</option><option>M.Tech</option>
+    <option>MBA</option><option>Other</option>
+  </select>
+</div>
+
+<div class="col-6 hidden" id="degreeOther">
+  <label>Other Degree *</label>
+  <input>
+</div>
+
+<!-- Specialization -->
+<div class="col-6">
+  <label>Specialization *</label>
+  <select id="spec" required>
+    <option disabled selected>Select</option>
+    <option>Computer Science</option>
+    <option>IT</option>
+    <option>AI / ML</option>
+    <option>Other</option>
+  </select>
+</div>
+
+<div class="col-6 hidden" id="specOther">
+  <label>Other Specialization *</label>
+  <input>
+</div>
+
+<!-- Location -->
+<div class="col-6">
+  <label>Current City *</label>
+  <input id="city" required>
+</div>
+
+<div class="col-6 hidden" id="relocateWrap">
+  <label>Ready to relocate to Hyderabad? *</label>
+  <select required>
+    <option disabled selected>Select</option>
+    <option>Yes</option><option>No</option><option>Maybe</option>
+  </select>
+</div>
+
+</div>
+
+<br>
+<button type="submit">Submit Application</button>
+
+</form>
+</div>
+</div>
+
+<script>
+document.getElementById("type").onchange=e=>{
+  document.getElementById("expWrap").classList.toggle("hidden",e.target.value!=="exp");
+};
+
+document.getElementById("degree").onchange=e=>{
+  document.getElementById("degreeOther").classList.toggle("hidden",e.target.value!=="Other");
+};
+
+document.getElementById("spec").onchange=e=>{
+  document.getElementById("specOther").classList.toggle("hidden",e.target.value!=="Other");
+};
+
+document.getElementById("city").oninput=e=>{
+  document.getElementById("relocateWrap")
+    .classList.toggle("hidden",e.target.value.toLowerCase()==="hyderabad");
+};
+</script>
+
+</body>
+</html>

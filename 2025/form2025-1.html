@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Job Application Form - Skill Learning Details</title>
+  <style>
+    :root { --bd:#d0d7de; --bg:#f6f8fa; --txt:#111; --muted:#57606a; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; color: var(--txt); background: #fff; }
+    .wrap { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    p  { margin: 0 0 16px; color: var(--muted); }
+    .card { border: 1px solid var(--bd); border-radius: 12px; padding: 16px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+    .section { margin-top: 14px; }
+    .section h2 { font-size: 16px; margin: 0 0 10px; }
+    .skill { border: 1px solid var(--bd); border-radius: 12px; padding: 14px; margin: 14px 0; background: var(--bg); }
+    .skill-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .skill-title { font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; margin-top: 12px; }
+    .col-12 { grid-column: span 12; }
+    .col-6  { grid-column: span 6; }
+    .col-4  { grid-column: span 4; }
+    .col-3  { grid-column: span 3; }
+    label { display:block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 10px; border: 1px solid var(--bd); border-radius: 10px;
+      background: #fff; font-size: 14px; outline: none;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .row { display:flex; gap:12px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--bd); background: #fff; padding: 10px 12px; border-radius: 10px;
+      cursor: pointer; font-weight: 600;
+    }
+    .btn-primary { background: #111; color: #fff; border-color: #111; }
+    .btn-danger { background: #fff; color: #b42318; border-color: #f0c2c2; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .section-title { font-weight: 700; margin: 10px 0 6px; }
+    .hidden { display: none !important; }
+    .divider { height: 1px; background: var(--bd); margin: 14px 0; }
+    @media (max-width: 780px) {
+      .col-6, .col-4, .col-3 { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Job Application Form</h1>
+      <p>Please fill in your details and add the skills you claim along with how/where you learned them.</p>
+
+      <form id="appForm" action="#" method="post" novalidate>
+
+        <!-- Candidate Details -->
+        <div class="section">
+          <h2>Candidate Details</h2>
+          <div class="grid">
+
+            <div class="col-6">
+              <label for="position">Position Applied for *</label>
+              <input id="position" name="position_applied" type="text" placeholder="e.g., UI/UX Designer" required />
+            </div>
+
+            <div class="col-6">
+              <label for="fullName">Full Name *</label>
+              <input id="fullName" name="full_name" type="text" placeholder="Your full name" required />
+            </div>
+
+            <div class="col-6">
+              <label for="dob">Date of Birth *</label>
+              <input id="dob" name="date_of_birth" type="date" required />
+            </div>
+
+            <div class="col-6">
+              <label for="gradYear">Year of Graduation (Passing Out) *</label>
+              <select id="gradYear" name="graduation_year" required></select>
+            </div>
+
+            <!-- Degree + Specialization (split) -->
+            <div class="col-6">
+              <label for="degree">Degree *</label>
+              <select id="degree" name="degree" required>
+                <option value="" selected disabled>Select degree</option>
+                <option>B.E / B.Tech</option>
+                <option>B.Sc</option>
+                <option>BCA</option>
+                <option>B.Com</option>
+                <option>BA</option>
+                <option>BBA</option>
+                <option>Diploma</option>
+                <option>M.E / M.Tech</option>
+                <option>M.Sc</option>
+                <option>MCA</option>
+                <option>M.Com</option>
+                <option>MA</option>
+                <option>MBA</option>
+                <option>PhD</option>
+                <option>Other</option>
+              </select>
+              <div class="hint">Select “Other” to type your degree.</div>
+            </div>
+
+            <div class="col-6 hidden" id="degreeOtherWrap">
+              <label for="degreeOther">Other Degree *</label>
+              <input id="degreeOther" name="degree_other" type="text" placeholder="Type your degree" />
+            </div>
+
+            <div class="col-6">
+              <label for="specialization">Specialization / Branch *</label>
+              <select id="specialization" name="specialization" required>
+                <option value="" selected disabled>Select specialization</option>
+                <option>Computer Science / Engineering</option>
+                <option>Information Technology</option>
+                <option>Electronics & Communication</option>
+                <option>Electrical Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Artificial Intelligence / ML</option>
+                <option>Data Science</option>
+                <option>Cyber Security</option>
+                <option>Business Administration</option>
+                <option>Commerce</option>
+                <option>Economics</option>
+                <option>English</option>
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Biotechnology</option>
+                <option>Other</option>
+              </select>
+              <div class="hint">Select “Other” to type your specialization.</div>
+            </div>
+
+            <div class="col-6 hidden" id="specOtherWrap">
+              <label for="specOther">Other Specialization *</label>
+              <input id="specOther" name="specialization_other" type="text" placeholder="Type your specialization" />
+            </div>
+
+            <div class="col-6">
+              <label for="currentCity">Current living City *</label>
+              <input id="currentCity" name="current_city" type="text" placeholder="e.g., Pune" required />
+            </div>
+
+            <div class="col-6">
+              <label for="nativeCity">Native City *</label>
+              <input id="nativeCity" name="native_city" type="text" placeholder="e.g., Jaipur" required />
+            </div>
+
+            <div class="col-6">
+              <label for="maritalStatus">Marital Status *</label>
+              <select id="maritalStatus" name="marital_status" required>
+                <option value="" selected disabled>Select</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+
+            <div class="col-6">
+              <label for="prevPackage">Previous Package (if applicable)</label>
+              <input id="prevPackage" name="previous_package" type="text" placeholder="e.g., 6.5 LPA / ₹ / $" />
+              <div class="hint">Optional</div>
+            </div>
+
+            <div class="col-6">
+              <label for="noticePeriod">Notice Period *</label>
+              <select id="noticePeriod" name="notice_period" required>
+                <option value="" selected disabled>Select</option>
+                <option>Immediate</option>
+                <option>7 days</option>
+                <option>15 days</option>
+                <option>30 days</option>
+                <option>45 days</option>
+                <option>60 days</option>
+                <option>90 days</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Skills Section -->
+        <div class="section">
+          <h2>Where and how did you learn each skill?</h2>
+          <p class="hint">Example: “Where and how did you learn UI/UX skill?” Add multiple skills using the button below.</p>
+
+          <div id="skillsContainer"></div>
+
+          <div class="row" style="margin-top: 10px;">
+            <button type="button" class="btn" id="addSkillBtn">+ Add another skill</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid">
+          <div class="col-12">
+            <label for="notes">Anything else you want to add? (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Notes..."></textarea>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="reset" class="btn">Reset</button>
+        </div>
+
+        <p class="hint">Tip: This is a front-end template. Connect the form <code>action</code> to your backend to save submissions.</p>
+      </form>
+    </div>
+  </div>
+
+  <template id="skillTemplate">
+    <div class="skill" data-skill-block>
+      <div class="skill-head">
+        <div class="skill-title">Skill <span data-skill-index></span></div>
+        <button type="button" class="btn btn-danger" data-remove-skill>Remove</button>
+      </div>
+
+      <div class="grid">
+        <!-- Skill Name -->
+        <div class="col-6">
+          <label>Skill Name *</label>
+          <select data-skill-name required>
+            <option value="" selected disabled>Select a skill</option>
+            <option>UI/UX</option>
+            <option>Frontend Development</option>
+            <option>Backend Development</option>
+            <option>Java</option>
+            <option>Python</option>
+            <option>React</option>
+            <option>Node.js</option>
+            <option>SQL</option>
+            <option>Testing / QA</option>
+            <option>DevOps</option>
+            <option>Other</option>
+          </select>
+          <div class="hint">Choose “Other” to type a custom skill.</div>
+        </div>
+
+        <div class="col-6 hidden" data-skill-other-wrap>
+          <label>Other Skill Name *</label>
+          <input type="text" data-skill-other placeholder="Type the skill name" />
+        </div>
+
+        <!-- Mode -->
+        <div class="col-6">
+          <label>How did you learn this skill? *</label>
+          <select data-learning-mode required>
+            <option value="" selected disabled>Select mode</option>
+            <option value="online">Online</option>
+            <option value="offline">Offline (in-person)</option>
+            <option value="both">Both (Online + Offline)</option>
+          </select>
+        </div>
+
+        <!-- Learning Type -->
+        <div class="col-6">
+          <label>Learning Type (optional)</label>
+          <select data-learning-type>
+            <option value="" selected>— Optional —</option>
+            <option>Course / Bootcamp</option>
+            <option>College / University subject</option>
+            <option>Internship / On-the-job</option>
+            <option>Self-learning (books, YouTube, docs)</option>
+            <option>Workshop / Training program</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <!-- Online Section -->
+        <div class="col-12 hidden" data-online-section>
+          <div class="section-title">Online Details</div>
+          <div class="grid">
+            <div class="col-6">
+              <label>Online provider / platform *</label>
+              <select data-online-provider>
+                <option value="" selected disabled>Select provider</option>
+                <option>Udemy</option>
+                <option>Coursera</option>
+                <option>edX</option>
+                <option>Udacity</option>
+                <option>LinkedIn Learning</option>
+                <option>YouTube</option>
+                <option>Google (Career Certificates)</option>
+                <option>Meta (Certificates)</option>
+                <option>Microsoft Learn</option>
+                <option>Pluralsight</option>
+                <option>Skillshare</option>
+                <option>Great Learning</option>
+                <option>Simplilearn</option>
+                <option>Internshala Trainings</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="col-6 hidden" data-online-provider-other-wrap>
+              <label>Other provider name *</label>
+              <input type="text" data-online-provider-other placeholder="Type provider name" />
+            </div>
+
+            <div class="col-6">
+              <label>Course / Program name *</label>
+              <input type="text" data-online-course placeholder="e.g., Google UX Design Certificate" />
+            </div>
+
+            <div class="col-6">
+              <label>Provider / course link (URL)</label>
+              <input type="url" data-online-url placeholder="https://..." />
+            </div>
+
+            <div class="col-3">
+              <label>Completion Month *</label>
+              <select data-online-month></select>
+            </div>
+            <div class="col-3">
+              <label>Completion Year *</label>
+              <select data-online-year></select>
+            </div>
+
+            <div class="col-6">
+              <label>Certificate / proof link (optional)</label>
+              <input type="url" data-online-proof placeholder="https://..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Offline Section -->
+        <div class="col-12 hidden" data-offline-section>
+          <div class="section-title">Offline Details</div>
+          <div class="grid">
+            <div class="col-6">
+              <label>Institute / Academy / College name *</label>
+              <input type="text" data-offline-institute placeholder="Institute name" />
+            </div>
+
+            <div class="col-6">
+              <label>Institute website (URL)</label>
+              <input type="url" data-offline-url placeholder="https://..." />
+            </div>
+
+            <div class="col-6">
+              <label>Location (City, State)</label>
+              <input type="text" data-offline-location placeholder="e.g., Bengaluru, Karnataka" />
+            </div>
+
+            <div class="col-6">
+              <label>Course / Program name *</label>
+              <input type="text" data-offline-course placeholder="Course / Program name" />
+            </div>
+
+            <div class="col-3">
+              <label>Completion Month *</label>
+              <select data-offline-month></select>
+            </div>
+            <div class="col-3">
+              <label>Completion Year *</label>
+              <select data-offline-year></select>
+            </div>
+
+            <div class="col-6">
+              <label>Certificate / proof link (optional)</label>
+              <input type="url" data-offline-proof placeholder="https://..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Proficiency -->
+        <div class="col-4">
+          <label>Current proficiency (optional)</label>
+          <select data-proficiency>
+            <option value="" selected>— Optional —</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </div>
+
+        <div class="col-4">
+          <label>Used in real project/job? (optional)</label>
+          <select data-used-in-work>
+            <option value="" selected>— Optional —</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+
+        <div class="col-4 hidden" data-project-link-wrap>
+          <label>Project / GitHub / Portfolio link</label>
+          <input type="url" data-project-link placeholder="https://..." />
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    (function () {
+      const skillsContainer = document.getElementById("skillsContainer");
+      const addSkillBtn = document.getElementById("addSkillBtn");
+      const tpl = document.getElementById("skillTemplate");
+
+      const gradYear = document.getElementById("gradYear");
+
+      // Degree/specialization "Other" logic
+      const degreeSel = document.getElementById("degree");
+      const degreeOtherWrap = document.getElementById("degreeOtherWrap");
+      const degreeOther = document.getElementById("degreeOther");
+
+      const specSel = document.getElementById("specialization");
+      const specOtherWrap = document.getElementById("specOtherWrap");
+      const specOther = document.getElementById("specOther");
+
+      const months = [
+        { v: "", t: "Select" },
+        { v: "01", t: "January" }, { v: "02", t: "February" }, { v: "03", t: "March" },
+        { v: "04", t: "April" },   { v: "05", t: "May" },      { v: "06", t: "June" },
+        { v: "07", t: "July" },    { v: "08", t: "August" },   { v: "09", t: "September" },
+        { v: "10", t: "October" }, { v: "11", t: "November" }, { v: "12", t: "December" }
+      ];
+
+      const now = new Date();
+      const currentYear = now.getFullYear();
+
+      function setRequired(el, yes) {
+        if (!el) return;
+        if (yes) el.setAttribute("required", "required");
+        else el.removeAttribute("required");
+      }
+
+      function fillMonthSelect(sel) {
+        sel.innerHTML = "";
+        months.forEach(m => {
+          const opt = document.createElement("option");
+          opt.value = m.v;
+          opt.textContent = m.t;
+          if (m.v === "") { opt.disabled = true; opt.selected = true; }
+          sel.appendChild(opt);
+        });
+      }
+
+      function fillYearSelect(sel, yearsBack) {
+        sel.innerHTML = "";
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select";
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        sel.appendChild(placeholder);
+
+        const min = currentYear - (yearsBack ?? 25);
+        for (let y = currentYear; y >= min; y--) {
+          const opt = document.createElement("option");
+          opt.value = String(y);
+          opt.textContent = String(y);
+          sel.appendChild(opt);
+        }
+      }
+
+      // Graduation year: wider range (45 years)
+      fillYearSelect(gradYear, 45);
+
+      function applyDegreeOther() {
+        const isOther = degreeSel.value === "Other";
+        degreeOtherWrap.classList.toggle("hidden", !isOther);
+        setRequired(degreeOther, isOther);
+        if (!isOther) degreeOther.value = "";
+      }
+      degreeSel.addEventListener("change", applyDegreeOther);
+
+      function applySpecOther() {
+        const isOther = specSel.value === "Other";
+        specOtherWrap.classList.toggle("hidden", !isOther);
+        setRequired(specOther, isOther);
+        if (!isOther) specOther.value = "";
+      }
+      specSel.addEventListener("change", applySpecOther);
+
+      function updateIndexes() {
+        const blocks = skillsContainer.querySelectorAll("[data-skill-block]");
+        blocks.forEach((b, i) => {
+          b.querySelector("[data-skill-index]").textContent = (i + 1);
+        });
+      }
+
+      function attachLogic(block) {
+        const skillName = block.querySelector("[data-skill-name]");
+        const skillOtherWrap = block.querySelector("[data-skill-other-wrap]");
+        const skillOther = block.querySelector("[data-skill-other]");
+
+        const mode = block.querySelector("[data-learning-mode]");
+        const onlineSection = block.querySelector("[data-online-section]");
+        const offlineSection = block.querySelector("[data-offline-section]");
+
+        const onlineProvider = block.querySelector("[data-online-provider]");
+        const onlineProviderOtherWrap = block.querySelector("[data-online-provider-other-wrap]");
+        const onlineProviderOther = block.querySelector("[data-online-provider-other]");
+
+        const onlineCourse = block.querySelector("[data-online-course]");
+        const onlineMonth = block.querySelector("[data-online-month]");
+        const onlineYear = block.querySelector("[data-online-year]");
+
+        const offlineInstitute = block.querySelector("[data-offline-institute]");
+        const offlineCourse = block.querySelector("[data-offline-course]");
+        const offlineMonth = block.querySelector("[data-offline-month]");
+        const offlineYear = block.querySelector("[data-offline-year]");
+
+        const usedInWork = block.querySelector("[data-used-in-work]");
+        const projectLinkWrap = block.querySelector("[data-project-link-wrap]");
+        const projectLink = block.querySelector("[data-project-link]");
+
+        fillMonthSelect(onlineMonth);
+        fillMonthSelect(offlineMonth);
+        fillYearSelect(onlineYear, 25);
+        fillYearSelect(offlineYear, 25);
+
+        skillName.addEventListener("change", () => {
+          const isOther = skillName.value === "Other";
+          skillOtherWrap.classList.toggle("hidden", !isOther);
+          setRequired(skillOther, isOther);
+          if (!isOther) skillOther.value = "";
+        });
+
+        onlineProvider.addEventListener("change", () => {
+          const isOther = onlineProvider.value === "Other";
+          onlineProviderOtherWrap.classList.toggle("hidden", !isOther);
+          setRequired(onlineProviderOther, isOther && !onlineSection.classList.contains("hidden"));
+          if (!isOther) onlineProviderOther.value = "";
+        });
+
+        usedInWork.addEventListener("change", () => {
+          const yes = usedInWork.value === "yes";
+          projectLinkWrap.classList.toggle("hidden", !yes);
+          setRequired(projectLink, yes);
+          if (!yes) projectLink.value = "";
+        });
+
+        function applyModeVisibility() {
+          const v = mode.value;
+          const showOnline = (v === "online" || v === "both");
+          const showOffline = (v === "offline" || v === "both");
+
+          onlineSection.classList.toggle("hidden", !showOnline);
+          offlineSection.classList.toggle("hidden", !showOffline);
+
+          setRequired(onlineProvider, showOnline);
+          setRequired(onlineCourse, showOnline);
+          setRequired(onlineMonth, showOnline);
+          setRequired(onlineYear, showOnline);
+
+          setRequired(offlineInstitute, showOffline);
+          setRequired(offlineCourse, showOffline);
+          setRequired(offlineMonth, showOffline);
+          setRequired(offlineYear, showOffline);
+
+          const onlineOtherSelected = onlineProvider.value === "Other";
+          setRequired(onlineProviderOther, showOnline && onlineOtherSelected);
+        }
+
+        mode.addEventListener("change", applyModeVisibility);
+
+        block.querySelector("[data-remove-skill]").addEventListener("click", () => {
+          block.remove();
+          updateIndexes();
+        });
+      }
+
+      function addSkillBlock() {
+        const node = tpl.content.cloneNode(true);
+        const block = node.querySelector("[data-skill-block]");
+
+        const uid = (crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+
+        // Names for backend arrays
+        block.querySelector("[data-skill-name]").name = `skills[${uid}][skill_name]`;
+        block.querySelector("[data-skill-other]").name = `skills[${uid}][skill_other]`;
+        block.querySelector("[data-learning-mode]").name = `skills[${uid}][learning_mode]`;
+        block.querySelector("[data-learning-type]").name = `skills[${uid}][learning_type]`;
+
+        block.querySelector("[data-online-provider]").name = `skills[${uid}][online][provider]`;
+        block.querySelector("[data-online-provider-other]").name = `skills[${uid}][online][provider_other]`;
+        block.querySelector("[data-online-course]").name = `skills[${uid}][online][course_name]`;
+        block.querySelector("[data-online-url]").name = `skills[${uid}][online][course_url]`;
+        block.querySelector("[data-online-month]").name = `skills[${uid}][online][completion_month]`;
+        block.querySelector("[data-online-year]").name = `skills[${uid}][online][completion_year]`;
+        block.querySelector("[data-online-proof]").name = `skills[${uid}][online][proof_url]`;
+
+        block.querySelector("[data-offline-institute]").name = `skills[${uid}][offline][institute_name]`;
+        block.querySelector("[data-offline-url]").name = `skills[${uid}][offline][institute_url]`;
+        block.querySelector("[data-offline-location]").name = `skills[${uid}][offline][location]`;
+        block.querySelector("[data-offline-course]").name = `skills[${uid}][offline][course_name]`;
+        block.querySelector("[data-offline-month]").name = `skills[${uid}][offline][completion_month]`;
+        block.querySelector("[data-offline-year]").name = `skills[${uid}][offline][completion_year]`;
+        block.querySelector("[data-offline-proof]").name = `skills[${uid}][offline][proof_url]`;
+
+        block.querySelector("[data-proficiency]").name = `skills[${uid}][proficiency]`;
+        block.querySelector("[data-used-in-work]").name = `skills[${uid}][used_in_work]`;
+        block.querySelector("[data-project-link]").name = `skills[${uid}][project_link]`;
+
+        skillsContainer.appendChild(block);
+        attachLogic(block);
+        updateIndexes();
+      }
+
+      // Init
+      addSkillBlock();
+      addSkillBtn.addEventListener("click", addSkillBlock);
+
+      // Basic submit handler (remove if you want normal server submit)
+      document.getElementById("appForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Form is ready. Set <form action='...'> to your backend endpoint to store submissions.");
+      });
+    })();
+  </script>
+</body>
+</html>
